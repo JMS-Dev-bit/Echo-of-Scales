@@ -1,0 +1,961 @@
+[gd_scene format=4 uid="uid://bfh2s48y8xtqk"]
+
+[ext_resource type="Texture2D" uid="uid://q3ra3iynjco4" path="res://sprites/Backgrounds/Assets/Background_1.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://di1dsi335ur50" path="res://sprites/Backgrounds/Assets/Background_2.png" id="1_klq6b"]
+[ext_resource type="Texture2D" uid="uid://ch0egnxipj2ga" path="res://sprites/Backgrounds/Assets/mountains_a.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://535mlnxpxybc" path="res://sprites/Backgrounds/Assets/trees.png" id="4"]
+[ext_resource type="Script" uid="uid://c1kpjaj2ei2wg" path="res://scripts/camera_controller.gd" id="5"]
+[ext_resource type="Texture2D" uid="uid://bl8636pxw4twi" path="res://sprites/Backgrounds/Assets/Assets.png" id="6_b121j"]
+[ext_resource type="PackedScene" uid="uid://dn30yp6kdx031" path="res://scenes/player.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/spike.tscn" id="8"]
+[ext_resource type="PackedScene" uid="uid://ddx7ljptwn4yw" path="res://scenes/slime.tscn" id="10"]
+[ext_resource type="PackedScene" uid="uid://ck6e5o6dreoxx" path="res://scenes/gui.tscn" id="10_8iemx"]
+[ext_resource type="PackedScene" uid="uid://d4lmrlx0vmxip" path="res://scenes/coin.tscn" id="11"]
+[ext_resource type="PackedScene" uid="uid://mr4uv4mk1gfp" path="res://scenes/door.tscn" id="12"]
+[ext_resource type="PackedScene" uid="uid://b8ku0rgddy4yf" path="res://scenes/frog.tscn" id="12_gunhw"]
+[ext_resource type="Texture2D" uid="uid://dek6v21sbpplc" path="res://sprites/Backgrounds/Deco/sun.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://b4q4jbjf3sbpl" path="res://sprites/Backgrounds/Deco/bush.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://v0goqhy3fedm" path="res://sprites/Backgrounds/Deco/rock.png" id="15"]
+[ext_resource type="Texture2D" uid="uid://vsocypw4c2fp" path="res://sprites/Backgrounds/Objects/sign_arrow.png" id="17"]
+[ext_resource type="AudioStream" uid="uid://cry666r4a4swj" path="res://song/forest-levels.ogg" id="18_82cfe"]
+[ext_resource type="Script" uid="uid://clngqeeqngesg" path="res://scripts/level.gd" id="19"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ux5qa"]
+atlas = ExtResource("13")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_82cfe"]
+atlas = ExtResource("13")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gunhw"]
+atlas = ExtResource("13")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gofh"]
+atlas = ExtResource("13")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6wmr"]
+atlas = ExtResource("13")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqd0y"]
+atlas = ExtResource("13")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5k0ak"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ux5qa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_82cfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gunhw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gofh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6wmr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqd0y")
+}],
+"loop": true,
+"name": &"sun",
+"speed": 5.0
+}]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_klq6b"]
+texture = ExtResource("6_b121j")
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+18:3/0 = 0
+19:3/0 = 0
+20:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+21:4/0 = 0
+22:4/0 = 0
+23:4/0 = 0
+0:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+16:5/0 = 0
+18:5/0 = 0
+19:5/0 = 0
+20:5/0 = 0
+21:5/0 = 0
+22:5/0 = 0
+23:5/0 = 0
+24:5/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+16:6/0 = 0
+17:6/0 = 0
+18:6/0 = 0
+19:6/0 = 0
+20:6/0 = 0
+21:6/0 = 0
+22:6/0 = 0
+23:6/0 = 0
+24:6/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+15:7/0 = 0
+17:7/0 = 0
+18:7/0 = 0
+20:7/0 = 0
+21:7/0 = 0
+22:7/0 = 0
+23:7/0 = 0
+24:7/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+16:8/0 = 0
+18:8/0 = 0
+19:8/0 = 0
+21:8/0 = 0
+22:8/0 = 0
+23:8/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+15:9/0 = 0
+16:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+15:10/0 = 0
+17:10/0 = 0
+18:10/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+5:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+14:12/0 = 0
+17:12/0 = 0
+18:12/0 = 0
+19:12/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+14:13/0 = 0
+15:13/0 = 0
+16:13/0 = 0
+17:13/0 = 0
+18:13/0 = 0
+19:13/0 = 0
+20:13/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+4:14/0 = 0
+6:14/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+13:14/0 = 0
+14:14/0 = 0
+15:14/0 = 0
+16:14/0 = 0
+17:14/0 = 0
+18:14/0 = 0
+19:14/0 = 0
+20:14/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+4:15/0 = 0
+6:15/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+10:15/0 = 0
+11:15/0 = 0
+12:15/0 = 0
+13:15/0 = 0
+14:15/0 = 0
+15:15/0 = 0
+16:15/0 = 0
+17:15/0 = 0
+18:15/0 = 0
+19:15/0 = 0
+20:15/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
+7:16/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+12:16/0 = 0
+13:16/0 = 0
+14:16/0 = 0
+17:16/0 = 0
+18:16/0 = 0
+19:16/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+4:17/0 = 0
+5:17/0 = 0
+6:17/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+10:17/0 = 0
+11:17/0 = 0
+12:17/0 = 0
+13:17/0 = 0
+1:18/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+4:18/0 = 0
+5:18/0 = 0
+9:18/0 = 0
+10:18/0 = 0
+2:19/0 = 0
+3:19/0 = 0
+4:19/0 = 0
+5:19/0 = 0
+6:19/0 = 0
+7:19/0 = 0
+4:20/0 = 0
+5:20/0 = 0
+6:20/0 = 0
+7:20/0 = 0
+8:20/0 = 0
+4:21/0 = 0
+5:21/0 = 0
+6:21/0 = 0
+7:21/0 = 0
+8:21/0 = 0
+4:22/0 = 0
+5:22/0 = 0
+6:22/0 = 0
+7:22/0 = 0
+8:22/0 = 0
+5:23/0 = 0
+6:23/0 = 0
+7:23/0 = 0
+21:24/0 = 0
+22:24/0 = 0
+23:24/0 = 0
+24:24/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_b121j"]
+sources/0 = SubResource("TileSetAtlasSource_klq6b")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c41q"]
+texture = ExtResource("6_b121j")
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+13:0/0 = 0
+14:0/0 = 0
+15:0/0 = 0
+16:0/0 = 0
+17:0/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+11:1/0 = 0
+12:1/0 = 0
+13:1/0 = 0
+14:1/0 = 0
+15:1/0 = 0
+16:1/0 = 0
+17:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+11:2/0 = 0
+12:2/0 = 0
+13:2/0 = 0
+14:2/0 = 0
+15:2/0 = 0
+17:2/0 = 0
+18:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+12:3/0 = 0
+13:3/0 = 0
+14:3/0 = 0
+15:3/0 = 0
+16:3/0 = 0
+17:3/0 = 0
+18:3/0 = 0
+19:3/0 = 0
+20:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+16:4/0 = 0
+17:4/0 = 0
+21:4/0 = 0
+22:4/0 = 0
+23:4/0 = 0
+0:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+16:5/0 = 0
+18:5/0 = 0
+19:5/0 = 0
+20:5/0 = 0
+21:5/0 = 0
+22:5/0 = 0
+23:5/0 = 0
+24:5/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+16:6/0 = 0
+17:6/0 = 0
+18:6/0 = 0
+19:6/0 = 0
+20:6/0 = 0
+21:6/0 = 0
+22:6/0 = 0
+23:6/0 = 0
+24:6/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+15:7/0 = 0
+17:7/0 = 0
+18:7/0 = 0
+20:7/0 = 0
+21:7/0 = 0
+22:7/0 = 0
+23:7/0 = 0
+24:7/0 = 0
+1:8/0 = 0
+2:8/0 = 0
+3:8/0 = 0
+4:8/0 = 0
+5:8/0 = 0
+6:8/0 = 0
+7:8/0 = 0
+8:8/0 = 0
+9:8/0 = 0
+10:8/0 = 0
+11:8/0 = 0
+12:8/0 = 0
+13:8/0 = 0
+16:8/0 = 0
+18:8/0 = 0
+19:8/0 = 0
+21:8/0 = 0
+22:8/0 = 0
+23:8/0 = 0
+2:9/0 = 0
+3:9/0 = 0
+4:9/0 = 0
+6:9/0 = 0
+7:9/0 = 0
+8:9/0 = 0
+9:9/0 = 0
+10:9/0 = 0
+11:9/0 = 0
+12:9/0 = 0
+13:9/0 = 0
+15:9/0 = 0
+16:9/0 = 0
+17:9/0 = 0
+18:9/0 = 0
+19:9/0 = 0
+1:10/0 = 0
+2:10/0 = 0
+3:10/0 = 0
+4:10/0 = 0
+5:10/0 = 0
+6:10/0 = 0
+7:10/0 = 0
+8:10/0 = 0
+9:10/0 = 0
+10:10/0 = 0
+11:10/0 = 0
+12:10/0 = 0
+15:10/0 = 0
+17:10/0 = 0
+18:10/0 = 0
+1:11/0 = 0
+2:11/0 = 0
+3:11/0 = 0
+4:11/0 = 0
+5:11/0 = 0
+7:11/0 = 0
+8:11/0 = 0
+9:11/0 = 0
+1:12/0 = 0
+2:12/0 = 0
+3:12/0 = 0
+4:12/0 = 0
+5:12/0 = 0
+7:12/0 = 0
+8:12/0 = 0
+9:12/0 = 0
+12:12/0 = 0
+13:12/0 = 0
+14:12/0 = 0
+17:12/0 = 0
+18:12/0 = 0
+19:12/0 = 0
+1:13/0 = 0
+2:13/0 = 0
+3:13/0 = 0
+4:13/0 = 0
+5:13/0 = 0
+6:13/0 = 0
+7:13/0 = 0
+8:13/0 = 0
+9:13/0 = 0
+10:13/0 = 0
+11:13/0 = 0
+12:13/0 = 0
+13:13/0 = 0
+14:13/0 = 0
+15:13/0 = 0
+16:13/0 = 0
+17:13/0 = 0
+18:13/0 = 0
+19:13/0 = 0
+20:13/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+4:14/0 = 0
+6:14/0 = 0
+7:14/0 = 0
+8:14/0 = 0
+9:14/0 = 0
+10:14/0 = 0
+11:14/0 = 0
+12:14/0 = 0
+13:14/0 = 0
+14:14/0 = 0
+15:14/0 = 0
+16:14/0 = 0
+17:14/0 = 0
+18:14/0 = 0
+19:14/0 = 0
+20:14/0 = 0
+2:15/0 = 0
+3:15/0 = 0
+4:15/0 = 0
+6:15/0 = 0
+7:15/0 = 0
+8:15/0 = 0
+9:15/0 = 0
+10:15/0 = 0
+11:15/0 = 0
+12:15/0 = 0
+13:15/0 = 0
+14:15/0 = 0
+15:15/0 = 0
+16:15/0 = 0
+17:15/0 = 0
+18:15/0 = 0
+19:15/0 = 0
+20:15/0 = 0
+1:16/0 = 0
+2:16/0 = 0
+3:16/0 = 0
+4:16/0 = 0
+5:16/0 = 0
+7:16/0 = 0
+8:16/0 = 0
+9:16/0 = 0
+12:16/0 = 0
+13:16/0 = 0
+14:16/0 = 0
+17:16/0 = 0
+18:16/0 = 0
+19:16/0 = 0
+1:17/0 = 0
+2:17/0 = 0
+3:17/0 = 0
+4:17/0 = 0
+5:17/0 = 0
+6:17/0 = 0
+7:17/0 = 0
+8:17/0 = 0
+9:17/0 = 0
+10:17/0 = 0
+11:17/0 = 0
+12:17/0 = 0
+13:17/0 = 0
+1:18/0 = 0
+2:18/0 = 0
+3:18/0 = 0
+4:18/0 = 0
+5:18/0 = 0
+9:18/0 = 0
+10:18/0 = 0
+2:19/0 = 0
+3:19/0 = 0
+4:19/0 = 0
+5:19/0 = 0
+6:19/0 = 0
+7:19/0 = 0
+4:20/0 = 0
+5:20/0 = 0
+6:20/0 = 0
+7:20/0 = 0
+8:20/0 = 0
+4:21/0 = 0
+5:21/0 = 0
+6:21/0 = 0
+7:21/0 = 0
+8:21/0 = 0
+4:22/0 = 0
+5:22/0 = 0
+6:22/0 = 0
+7:22/0 = 0
+8:22/0 = 0
+5:23/0 = 0
+6:23/0 = 0
+7:23/0 = 0
+21:24/0 = 0
+22:24/0 = 0
+23:24/0 = 0
+24:24/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_olg7q"]
+sources/0 = SubResource("TileSetAtlasSource_8c41q")
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(655, 47)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(92, 11)
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(122, 16)
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(76, 16)
+
+[sub_resource type="RectangleShape2D" id="5"]
+size = Vector2(142, 8)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_t1rx8"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8iemx"]
+normal = Vector2(-1, 0)
+distance = -640.0
+
+[node name="Level" type="Node2D" unique_id=1124062115]
+script = ExtResource("19")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1983931552]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=268015079]
+motion_scale = Vector2(0.05, 0.05)
+motion_mirroring = Vector2(636, 0)
+
+[node name="Sky" type="Sprite2D" parent="ParallaxBackground/SkyLayer" unique_id=1187837294]
+position = Vector2(328.50006, 156.00002)
+scale = Vector2(1.3245969, 1.1470588)
+texture = ExtResource("1_klq6b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="ParallaxBackground/SkyLayer" unique_id=1749955452]
+position = Vector2(365, 100)
+sprite_frames = SubResource("SpriteFrames_5k0ak")
+animation = &"sun"
+autoplay = "sun"
+
+[node name="CloudsLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=2139218378]
+motion_scale = Vector2(0.1, 0)
+motion_mirroring = Vector2(647, 0)
+
+[node name="Clouds" type="Sprite2D" parent="ParallaxBackground/CloudsLayer" unique_id=758136613]
+position = Vector2(4.7683716e-07, 0.99999994)
+scale = Vector2(1.3024193, 1)
+texture = ExtResource("1")
+centered = false
+
+[node name="MountainsLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1889846107]
+motion_scale = Vector2(0.2, 0)
+motion_mirroring = Vector2(646, 0)
+
+[node name="Mountains" type="Sprite2D" parent="ParallaxBackground/MountainsLayer" unique_id=535562535]
+position = Vector2(0, 128)
+scale = Vector2(2.5156252, 1)
+texture = ExtResource("3")
+centered = false
+
+[node name="TreesLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1157368471]
+motion_scale = Vector2(0.4, 0)
+motion_mirroring = Vector2(647, 0)
+
+[node name="Trees" type="Sprite2D" parent="ParallaxBackground/TreesLayer" unique_id=520943647]
+position = Vector2(0, 179)
+scale = Vector2(2.515625, 1)
+texture = ExtResource("4")
+centered = false
+
+[node name="TileMapcasa" type="TileMapLayer" parent="." unique_id=718810742]
+tile_map_data = PackedByteArray("AAAAABIAAAAJAAMAAAABABIAAAAKAAMAAAACABIAAAALAAMAAAADABIAAAAKAAMAAAAFABIAAAALAAMAAAAGABIAAAAKAAMAAAAHABIAAAALAAMAAAAIABIAAAAMAAMAAAAEABIAAAAKAAMAAAAAAA8AAAAJAAUAAAAAABAAAAAJAAUAAAAAABEAAAAJAAUAAAABAA8AAAAIAAoAAAABABAAAAAIAAkAAAABABEAAAAIAAoAAAACAA8AAAAJAAoAAAACABAAAAAJAAkAAAACABEAAAAJAAoAAAADAA8AAAAJAAoAAAADABAAAAAHAAkAAAADABEAAAAHAAoAAAAEAA8AAAAIAAoAAAAEABAAAAAGAAMAAAAEABEAAAAGAAMAAAAFAA8AAAAJAAoAAAAFABAAAAAJAAkAAAAFABEAAAAJAAoAAAAGAA8AAAAHAAoAAAAGABAAAAAHAAkAAAAGABEAAAAHAAoAAAAHAA8AAAAIAAoAAAAHABAAAAAIAAkAAAAHABEAAAAIAAoAAAAIAA8AAAAJAAUAAAAIABAAAAAMAAUAAAAIABEAAAAMAAUAAAAGAA0AAAAHAAgAAAAGAA4AAAAHAAkAAAAHAA0AAAAIAAgAAAAHAA4AAAAIAAkAAAAIAA0AAAAMAAQAAAAIAA4AAAAMAAUAAAADAA0AAAAJAAgAAAADAA4AAAAJAAkAAAAEAA0AAAAIAAgAAAAEAA4AAAAIAAkAAAAFAA0AAAAJAAgAAAAFAA4AAAAJAAkAAAABAA0AAAAIAAgAAAABAA4AAAAIAAkAAAACAA0AAAAJAAgAAAACAA4AAAAJAAkAAAAAAA0AAAAJAAQAAAAAAA4AAAAJAAUAAAAAAAwAAAAJAAMAAAABAAwAAAAKAAMAAAACAAwAAAAKAAMAAAADAAwAAAAKAAMAAAAEAAwAAAAKAAMAAAAFAAwAAAAKAAMAAAAGAAwAAAAKAAMAAAAHAAwAAAAKAAMAAAAIAAwAAAAMAAMAAAAOABEAAAAJABEAAAAOABIAAAAJABIAAAAPABEAAAAKABEAAAAPABIAAAAKABIAAAAOAA8AAAAJABEAAAAOABAAAAAJABIAAAAPAA8AAAAKABEAAAAPABAAAAAKABIAAAAOAA0AAAAJABEAAAAOAA4AAAAJABIAAAAPAA0AAAAKABEAAAAPAA4AAAAKABIAAAAOAAsAAAAJABEAAAAOAAwAAAAJABIAAAAPAAsAAAAKABEAAAAPAAwAAAAKABIAAAAOAAkAAAAJABEAAAAOAAoAAAAJABIAAAAPAAkAAAAKABEAAAAPAAoAAAAKABIAAAAAABMAAAAMAA4AAAABABMAAAANAA4AAAACABMAAAAOAA4AAAAAABQAAAAMAA4AAAABABQAAAANAA4AAAACABQAAAAOAA4AAAAAABUAAAAMAA4AAAABABUAAAANAA4AAAACABUAAAAOAA4AAAAAABYAAAAMAA4AAAABABYAAAANAA4AAAACABYAAAAOAA4AAAADABYAAAAMAA4AAAAEABYAAAANAA4AAAAFABYAAAAOAA4AAAADABUAAAAMAA4AAAAEABUAAAANAA4AAAAFABUAAAAOAA4AAAADABMAAAAMAA4AAAAEABMAAAANAA4AAAAFABMAAAAOAA4AAAAGABMAAAAMAA4AAAAHABMAAAANAA4AAAAIABMAAAAOAA4AAAAGABQAAAAMAA4AAAAHABQAAAANAA4AAAAIABQAAAAOAA4AAAAGABUAAAAMAA4AAAAHABUAAAANAA4AAAAIABUAAAAOAA4AAAAGABYAAAAMAA4AAAAHABYAAAANAA4AAAAIABYAAAAOAA4AAAADABQAAAAMAA4AAAAEABQAAAANAA4AAAAFABQAAAAOAA4AAAAJABMAAAAMAA4AAAAKABMAAAANAA4AAAALABMAAAAOAA4AAAAJABQAAAAMAA4AAAAKABQAAAANAA4AAAALABQAAAAOAA4AAAAJABUAAAAMAA4AAAAKABUAAAANAA4AAAALABUAAAAOAA4AAAAJABYAAAAMAA4AAAAKABYAAAANAA4AAAALABYAAAAOAA4AAAAMABYAAAAMAA4AAAANABYAAAANAA4AAAAOABYAAAAOAA4AAAAMABUAAAAMAA4AAAANABUAAAANAA4AAAAOABUAAAAOAA4AAAAMABQAAAAMAA4AAAANABQAAAANAA4AAAAOABQAAAAOAA4AAAAMABMAAAAMAA4AAAANABMAAAANAA4AAAAOABMAAAAOAA4AAAAPABYAAAAMAA4AAAAQABYAAAANAA4AAAARABYAAAAOAA4AAAAPABUAAAAMAA4AAAAQABUAAAANAA4AAAARABUAAAAOAA4AAAAPABQAAAAMAA4AAAAQABQAAAANAA4AAAARABQAAAAOAA4AAAAPABMAAAAMAA4AAAAQABMAAAANAA4AAAARABMAAAAOAA4AAAASABMAAAAMAA4AAAATABMAAAANAA4AAAAUABMAAAAOAA4AAAASABQAAAAMAA4AAAATABQAAAANAA4AAAAUABQAAAAOAA4AAAASABUAAAAMAA4AAAATABUAAAANAA4AAAAUABUAAAAOAA4AAAASABYAAAAMAA4AAAATABYAAAANAA4AAAAUABYAAAAOAA4AAAAVABYAAAAMAA4AAAAWABYAAAANAA4AAAAXABYAAAAOAA4AAAAVABUAAAAMAA4AAAAWABUAAAANAA4AAAAXABUAAAAOAA4AAAAVABQAAAAMAA4AAAAWABQAAAANAA4AAAAXABQAAAAOAA4AAAAVABMAAAAMAA4AAAAWABMAAAANAA4AAAAXABMAAAAOAA4AAAAYABMAAAAMAA4AAAAZABMAAAANAA4AAAAaABMAAAAOAA4AAAAYABQAAAAMAA4AAAAZABQAAAANAA4AAAAaABQAAAAOAA4AAAAYABUAAAAMAA4AAAAZABUAAAANAA4AAAAaABUAAAAOAA4AAAAYABYAAAAMAA4AAAAZABYAAAANAA4AAAAaABYAAAAOAA4AAAAbABYAAAAMAA4AAAAcABYAAAANAA4AAAAdABYAAAAOAA4AAAAbABUAAAAMAA4AAAAcABUAAAANAA4AAAAdABUAAAAOAA4AAAAbABQAAAAMAA4AAAAcABQAAAANAA4AAAAdABQAAAAOAA4AAAAbABMAAAAMAA4AAAAcABMAAAANAA4AAAAdABMAAAAOAA4AAAAeABMAAAAMAA4AAAAfABMAAAANAA4AAAAgABMAAAAOAA4AAAAeABQAAAAMAA4AAAAfABQAAAANAA4AAAAgABQAAAAOAA4AAAAeABUAAAAMAA4AAAAfABUAAAANAA4AAAAgABUAAAAOAA4AAAAeABYAAAAMAA4AAAAfABYAAAANAA4AAAAgABYAAAAOAA4AAAAhABYAAAAMAA4AAAAiABYAAAANAA4AAAAjABYAAAAOAA4AAAAhABUAAAAMAA4AAAAiABUAAAANAA4AAAAjABUAAAAOAA4AAAAhABQAAAAMAA4AAAAiABQAAAANAA4AAAAjABQAAAAOAA4AAAAhABMAAAAMAA4AAAAiABMAAAANAA4AAAAjABMAAAAOAA4AAAAkABYAAAAMAA4AAAAlABYAAAANAA4AAAAmABYAAAAOAA4AAAAkABUAAAAMAA4AAAAlABUAAAANAA4AAAAmABUAAAAOAA4AAAAkABQAAAAMAA4AAAAlABQAAAANAA4AAAAmABQAAAAOAA4AAAAkABMAAAAMAA4AAAAlABMAAAANAA4AAAAmABMAAAAOAA4AAAAnABMAAAAMAA4AAAAoABMAAAANAA4AAAApABMAAAAOAA4AAAAnABQAAAAMAA4AAAAoABQAAAANAA4AAAApABQAAAAOAA4AAAAnABUAAAAMAA4AAAAoABUAAAANAA4AAAApABUAAAAOAA4AAAAnABYAAAAMAA4AAAAoABYAAAANAA4AAAApABYAAAAOAA4AAAA=")
+tile_set = SubResource("TileSet_b121j")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=256595771]
+tile_map_data = PackedByteArray("AAAIABMAAAAFAAoAAAAJABMAAAADAAAAAAAKABMAAAADAAAAAAALABMAAAADAAAAAAAMABMAAAADAAAAAAANABMAAAADAAAAAAAOABMAAAADAAAAAAAPABMAAAADAAAAAAAQABMAAAADAAAAAAARABMAAAADAAAAAAASABMAAAADAAAAAAATABMAAAADAAAAAAAUABMAAAADAAAAAAAVABMAAAADAAAAAAAWABMAAAADAAAAAAAXABMAAAADAAAAAAAYABMAAAADAAAAAAAZABMAAAADAAAAAAAaABMAAAADAAAAAAAbABMAAAADAAAAAAAcABMAAAADAAAAAAAdABMAAAADAAAAAAAeABMAAAADAAAAAAAfABMAAAADAAAAAAAgABMAAAADAAAAAAAiABMAAAADAAAAAAAjABMAAAADAAAAAAAkABMAAAADAAAAAAAlABMAAAADAAAAAAAmABMAAAADAAAAAAAnABMAAAADAAAAAAAoABMAAAADAAAAAAApABMAAAADAAAAAAAhABMAAAADAAAAAAAAABMAAAABAAoAAAABABMAAAADAAoAAAACABMAAAADAAoAAAADABMAAAADAAoAAAAEABMAAAADAAoAAAAFABMAAAADAAoAAAAGABMAAAADAAoAAAAHABMAAAADAAoAAAAkABIAAAAGAAEAAAAlABIAAAAHAAEAAAAlABEAAAAHAAAAAAAmABEAAAAIAAAAAAAnABEAAAAJAAAAAAAoABEAAAAKAAAAAAApABEAAAALAAAAAAApABIAAAALAAEAAAAhABIAAAANAAAAAAAdABIAAAANAAEAAAAeABIAAAAOAAEAAAAfABIAAAAPAAEAAAAAABQAAAACAAwAAAAAABUAAAACAA0AAAABABQAAAADAAwAAAABABUAAAADAA0AAAACABQAAAAEAAwAAAACABUAAAAEAA0AAAADABQAAAACAAwAAAADABUAAAACAA0AAAAEABQAAAADAAwAAAAEABUAAAADAA0AAAAFABQAAAAEAAwAAAAFABUAAAAEAA0AAAAGABQAAAACAAwAAAAGABUAAAACAA0AAAAHABQAAAADAAwAAAAHABUAAAADAA0AAAAIABQAAAAEAAwAAAAIABUAAAAEAA0AAAAJABQAAAACAAwAAAAJABUAAAACAA0AAAAKABQAAAACAAwAAAAKABUAAAACAA0AAAALABQAAAACAAwAAAALABUAAAACAA0AAAAMABQAAAADAAwAAAAMABUAAAADAA0AAAANABQAAAAEAAwAAAANABUAAAAEAA0AAAAOABQAAAAEAAwAAAAOABUAAAAEAA0AAAAPABQAAAAEAAwAAAAPABUAAAAEAA0AAAAQABQAAAAEAAwAAAAQABUAAAAEAA0AAAARABQAAAAEAAwAAAARABUAAAAEAA0AAAASABQAAAAEAAwAAAASABUAAAAEAA0AAAATABQAAAAEAAwAAAATABUAAAAEAA0AAAAUABQAAAAEAAwAAAAUABUAAAAEAA0AAAAVABQAAAADAAwAAAAVABUAAAADAA0AAAAWABQAAAAEAAwAAAAWABUAAAAEAA0AAAAXABQAAAADAAwAAAAXABUAAAADAA0AAAAYABQAAAAEAAwAAAAYABUAAAAEAA0AAAAZABQAAAAEAAwAAAAZABUAAAAEAA0AAAAaABQAAAAEAAwAAAAaABUAAAAEAA0AAAAbABQAAAAEAAwAAAAbABUAAAAEAA0AAAAcABQAAAAEAAwAAAAcABUAAAAEAA0AAAAdABQAAAADAAwAAAAdABUAAAADAA0AAAAeABQAAAAEAAwAAAAeABUAAAAEAA0AAAAfABQAAAAEAAwAAAAfABUAAAAEAA0AAAAgABQAAAAEAAwAAAAgABUAAAAEAA0AAAAhABQAAAAEAAwAAAAhABUAAAAEAA0AAAAiABQAAAADAAwAAAAiABUAAAADAA0AAAAjABQAAAAEAAwAAAAjABUAAAAEAA0AAAAkABQAAAADAAwAAAAkABUAAAADAA0AAAAlABQAAAAEAAwAAAAlABUAAAAEAA0AAAAmABQAAAAEAAwAAAAmABUAAAAEAA0AAAAnABQAAAADAAwAAAAnABUAAAADAA0AAAAoABQAAAAEAAwAAAAoABUAAAAEAA0AAAApABQAAAAEAAwAAAApABUAAAAEAA0AAAAAABYAAAACAAcAAAABABYAAAADAAcAAAACABYAAAAEAAcAAAADABYAAAACAAcAAAAEABYAAAADAAcAAAAFABYAAAAEAAcAAAAGABYAAAACAAcAAAAHABYAAAADAAcAAAAIABYAAAAEAAcAAAAJABYAAAACAAcAAAAKABYAAAADAAcAAAALABYAAAAEAAcAAAAMABYAAAACAAcAAAANABYAAAADAAcAAAAOABYAAAAEAAcAAAAPABYAAAACAAcAAAAQABYAAAADAAcAAAARABYAAAAEAAcAAAASABYAAAACAAcAAAATABYAAAADAAcAAAAUABYAAAAEAAcAAAAVABYAAAACAAcAAAAWABYAAAADAAcAAAAXABYAAAAEAAcAAAAYABYAAAACAAcAAAAZABYAAAADAAcAAAAaABYAAAAEAAcAAAAbABYAAAACAAcAAAAcABYAAAADAAcAAAAdABYAAAAEAAcAAAAeABYAAAACAAcAAAAfABYAAAADAAcAAAAgABYAAAAEAAcAAAAhABYAAAACAAcAAAAiABYAAAADAAcAAAAjABYAAAAEAAcAAAAkABYAAAACAAcAAAAlABYAAAADAAcAAAAmABYAAAAEAAcAAAAnABYAAAACAAcAAAAoABYAAAADAAcAAAApABYAAAAEAAcAAAAmABIAAAAIAAEAAAAnABIAAAAJAAEAAAAoABIAAAAKAAEAAAAYABEAAAAQAAAAAAAYABIAAAAQAAEAAAAZABEAAAARAAAAAAAZABIAAAARAAEAAAAAABIAAAAFAAQAAAABABIAAAAGAAQAAAACABIAAAAHAAQAAAADABIAAAAIAAQAAAAFABIAAAAFAAQAAAAGABIAAAAGAAQAAAAHABIAAAAHAAQAAAAIABIAAAAIAAQAAAALABIAAAAOAAIAAAAMABIAAAAPAAIAAAAJABIAAAANAAIAAAAMAAkAAAACABIAAAANAAkAAAACABEAAAAOAAkAAAACABEAAAAPAAkAAAADABEAAAAQAAkAAAAEABEAAAANABIAAAANAAEAAAAOABIAAAAOAAEAAAAPABIAAAAOAAEAAAAQABIAAAAPAAEAAAAMAAoAAAAGABEAAAANAAoAAAAHABEAAAAOAAoAAAAIABEAAAAPAAoAAAAIABEAAAAQAAoAAAAMABEAAAARAAoAAAANABEAAAASAAkAAAAFABIAAAALAAkAAAABABIAAAARAAkAAAAEABIAAAASAAcAAAAFABEAAAASAAgAAAAFABEAAAALAAcAAAABABEAAAALAAgAAAABABEAAAAMAAYAAAACABAAAAAMAAcAAAAEABEAAAARAAYAAAAEABAAAAARAAcAAAAEABEAAAALAAYAAAABABAAAAASAAYAAAAFABAAAAARAAUAAAAEAA8AAAAMAAUAAAACAA8AAAANAAUAAAACABAAAAAOAAUAAAADABAAAAAPAAUAAAADABAAAAAQAAUAAAAEABAAAAAOAAQAAAADAA8AAAAPAAQAAAADAA8AAAANAAQAAAACAA8AAAAQAAQAAAAEAA8AAAAPAAYAAAADABAAAAAOAAYAAAADABEAAAANAAYAAAADABAAAAAQAAYAAAADABAAAAAQAAcAAAADABEAAAAPAAcAAAADABEAAAAOAAcAAAADABIAAAANAAcAAAADABEAAAANAAgAAAADABIAAAAMAAgAAAAEABEAAAAOAAgAAAADABIAAAAPAAgAAAADABIAAAAQAAgAAAADABIAAAARAAgAAAAEABEAAAAUAA0AAAADAAAAAAAVAA0AAAADAAAAAAAWAA0AAAADAAAAAAATAA0AAAACAAAAAAAXAA0AAAAEAAAAAAAcAA8AAAADAAAAAAAdAA8AAAADAAAAAAAeAA8AAAADAAAAAAAfAA8AAAADAAAAAAAgAA8AAAADAAAAAAAhAA8AAAADAAAAAAAiAA8AAAAEAAAAAAAbAA8AAAACAAAAAAAaABIAAAARAAIAAAAcAA4AAAAOAAAAAAAVAAwAAAAOAAAAAAATAAwAAAANAAIAAAAfAA4AAAANAAEAAAAgAA4AAAAOAAEAAAAhAA4AAAAPAAEAAAAOABEAAAAPAAAAAAAOABAAAAAPAAAAAAAPAA8AAAAPAAAAAAAOAA4AAAAPAAAAAAAOAAwAAAAPAAAAAAAUABIAAAAOAAAAAAA=")
+tile_set = SubResource("TileSet_olg7q")
+
+[node name="Player" parent="." unique_id=2110483458 instance=ExtResource("7")]
+position = Vector2(630, 246)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1286603740]
+position = Vector2(313, 181)
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 360
+script = ExtResource("5")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=570289097]
+position = Vector2(320, 340)
+
+[node name="GroundShape" type="CollisionShape2D" parent="Ground" unique_id=549512423]
+position = Vector2(8, -13)
+shape = SubResource("1")
+
+[node name="PlatformA" type="StaticBody2D" parent="." unique_id=592714327]
+position = Vector2(741, 226)
+
+[node name="PlatformAShape" type="CollisionShape2D" parent="PlatformA" unique_id=831014143]
+position = Vector2(-502, -60.5)
+shape = SubResource("2")
+
+[node name="PlatformB" type="StaticBody2D" parent="." unique_id=251679052]
+position = Vector2(420, 200)
+
+[node name="PlatformBShape" type="CollisionShape2D" parent="PlatformB" unique_id=367114797]
+position = Vector2(76, 48)
+shape = SubResource("3")
+
+[node name="PlatformC" type="StaticBody2D" parent="." unique_id=1356156013]
+position = Vector2(160, 190)
+
+[node name="PlatformCShape" type="CollisionShape2D" parent="PlatformC" unique_id=352300707]
+position = Vector2(184, 26)
+shape = SubResource("4")
+
+[node name="PlatformD" type="StaticBody2D" parent="." unique_id=282579257]
+position = Vector2(1070, 60)
+
+[node name="PlatformDShape" type="CollisionShape2D" parent="PlatformD" unique_id=926672065]
+position = Vector2(-998, 136)
+shape = SubResource("5")
+
+[node name="Spike1" parent="." unique_id=1150215726 instance=ExtResource("8")]
+position = Vector2(158, 297)
+
+[node name="Spike2" parent="." unique_id=1025367602 instance=ExtResource("8")]
+position = Vector2(327, 202)
+
+[node name="Spike3" parent="." unique_id=906506892 instance=ExtResource("8")]
+position = Vector2(220, 152)
+
+[node name="GUI" parent="." unique_id=1058961546 instance=ExtResource("10_8iemx")]
+
+[node name="Frog" parent="." unique_id=590661673 instance=ExtResource("12_gunhw")]
+position = Vector2(18, 160)
+
+[node name="Slime1" parent="." unique_id=1980059788 instance=ExtResource("10")]
+position = Vector2(391, 292)
+
+[node name="Slime" parent="." unique_id=1967065343 instance=ExtResource("10")]
+position = Vector2(39, 292)
+
+[node name="Coin1" parent="." unique_id=1706457126 instance=ExtResource("11")]
+position = Vector2(43, 170)
+
+[node name="Coin2" parent="." unique_id=2052402065 instance=ExtResource("11")]
+position = Vector2(115, 171)
+
+[node name="Coin3" parent="." unique_id=525216217 instance=ExtResource("11")]
+position = Vector2(260, 136)
+
+[node name="Coin4" parent="." unique_id=484478607 instance=ExtResource("11")]
+position = Vector2(282, 274)
+
+[node name="Coin5" parent="." unique_id=1857704675 instance=ExtResource("11")]
+position = Vector2(365, 276)
+
+[node name="Coin6" parent="." unique_id=1193638692 instance=ExtResource("11")]
+position = Vector2(475, 217)
+
+[node name="Coin7" parent="." unique_id=25372456 instance=ExtResource("11")]
+position = Vector2(514, 216)
+
+[node name="Coin8" parent="." unique_id=1470855434 instance=ExtResource("11")]
+position = Vector2(50, 246)
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1377924059]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1689417928]
+shape = SubResource("WorldBoundaryShape2D_t1rx8")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=478962145]
+position = Vector2(1, 0)
+shape = SubResource("WorldBoundaryShape2D_8iemx")
+
+[node name="Door" parent="." unique_id=19325665 instance=ExtResource("12")]
+position = Vector2(72, 272)
+
+[node name="Bush1" type="Sprite2D" parent="." unique_id=587206895]
+z_index = 1
+position = Vector2(119, 295)
+scale = Vector2(1.125, 1.25)
+texture = ExtResource("14")
+
+[node name="Rock1" type="Sprite2D" parent="." unique_id=717273622]
+position = Vector2(289, 296)
+texture = ExtResource("15")
+
+[node name="SignArrow" type="Sprite2D" parent="." unique_id=1314997350]
+position = Vector2(119.475975, 276.4964)
+scale = Vector2(-1.4826902, 1.343976)
+texture = ExtResource("17")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=903981398]
+stream = ExtResource("18_82cfe")
+autoplay = true
+
+[node name="Frog2" parent="." unique_id=1537271080 instance=ExtResource("12_gunhw")]
+position = Vector2(447, 210)

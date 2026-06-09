@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://bf2yhx3flq30f"]
+
+[ext_resource type="Texture2D" uid="uid://c032ijyo7ks77" path="res://sprites/Cat/IDLE.png" id="1_6r00q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ignic"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(0, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dondh"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(80, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76phl"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(160, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhfa5"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(240, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_238sx"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(320, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6qyud"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(400, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ysve"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(480, 0, 80, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5x2ja"]
+atlas = ExtResource("1_6r00q")
+region = Rect2(560, 0, 80, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4ygak"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ignic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dondh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76phl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhfa5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_238sx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6qyud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ysve")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5x2ja")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="cat" type="Node" unique_id=1027145818]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=707636265]
+texture_filter = 1
+position = Vector2(479, 226)
+scale = Vector2(1.6500001, 1.7343751)
+sprite_frames = SubResource("SpriteFrames_4ygak")
+autoplay = "default"
+frame_progress = 0.17530955

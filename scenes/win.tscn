@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ofyhp138r3xi"]
+
+[ext_resource type="Script" uid="uid://06yi5psh6qwx" path="res://scripts/win.gd" id="1_s2jj3"]
+[ext_resource type="AudioStream" uid="uid://dmtixix26wdah" path="res://song/win_level.ogg" id="2_xmva7"]
+[ext_resource type="Texture2D" uid="uid://vv2a6n66sh4k" path="res://sprites/Gemini_Generated_Image_hf2rr9hf2rr9hf2r.png" id="2_yxbqr"]
+[ext_resource type="FontFile" uid="uid://dtn0dl87ckpwr" path="res://font/Cattie-Regular.ttf" id="4_tylv2"]
+
+[node name="Win" type="CanvasLayer" unique_id=1743435765]
+script = ExtResource("1_s2jj3")
+
+[node name="GeminiGeneratedImageHf2Rr9Hf2Rr9Hf2r" type="Sprite2D" parent="." unique_id=1509461118]
+position = Vector2(322, 178.50002)
+scale = Vector2(0.4915773, 0.44240198)
+texture = ExtResource("2_yxbqr")
+
+[node name="Audio" type="AudioStreamPlayer" parent="." unique_id=721074019]
+stream = ExtResource("2_xmva7")
+autoplay = true
+
+[node name="Label" type="Label" parent="." unique_id=15310822]
+offset_left = 110.0
+offset_top = 41.0
+offset_right = 510.0
+offset_bottom = 141.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_tylv2")
+theme_override_font_sizes/font_size = 29
+text = "Ganaste"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SubLabel" type="Label" parent="." unique_id=802369898]
+offset_left = 133.0
+offset_top = 260.0
+offset_right = 533.0
+offset_bottom = 320.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_tylv2")
+theme_override_font_sizes/font_size = 30
+text = "Presiona Enter para reiniciar"
+horizontal_alignment = 1

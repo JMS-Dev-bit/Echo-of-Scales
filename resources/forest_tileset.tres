@@ -1,0 +1,10 @@
+[gd_resource type="TileSet" format=3 uid="uid://c6p0sjgjqmg0p"]
+
+[ext_resource type="Texture2D" uid="uid://b1oxnklrjf1y" path="res://sprites/Backgrounds/Tilesets/tileset_forest.png" id="1"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l3h4n"]
+texture = ExtResource("1")
+
+[resource]
+physics_layer_0/collision_layer = 0
+sources/0 = SubResource("TileSetAtlasSource_l3h4n")
